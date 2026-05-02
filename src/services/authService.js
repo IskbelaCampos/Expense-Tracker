@@ -20,6 +20,13 @@ const sanitizeUser = (user) => ({
 });
 
 const register = async ({ name, email, password }) => {
+  if (!password || password.length < 8) {
+    const error = new Error("Password must be at least 8 characters long.");
+    error.statusCode = 400;
+    error.invalidFields = ["password"];
+    throw error;
+  }
+
   const existingUser = await User.findOne({ email });
   if (existingUser) {
     const error = new Error("Email already in use.");
@@ -33,10 +40,7 @@ const register = async ({ name, email, password }) => {
     email,
     password: hashedPassword
   });
-
-  const token = signToken(user._id);
-
-  return { token, user: sanitizeUser(user) };
+  return { id: user._id.toString() };
 };
 
 const login = async ({ email, password }) => {

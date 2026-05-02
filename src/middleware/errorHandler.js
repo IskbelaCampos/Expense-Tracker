@@ -5,10 +5,13 @@ const errorHandler = (err, req, res, next) => {
 
   const statusCode = err.statusCode || 500;
   const message = err.message || "Internal server error.";
+  const payload = { message };
 
-  return res.status(statusCode).json({
-    message
-  });
+  if (Array.isArray(err.invalidFields) && err.invalidFields.length > 0) {
+    payload.invalidFields = err.invalidFields;
+  }
+
+  return res.status(statusCode).json(payload);
 };
 
 module.exports = errorHandler;

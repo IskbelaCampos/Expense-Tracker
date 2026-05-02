@@ -3,9 +3,17 @@ const authService = require("../services/authService");
 const register = async (req, res, next) => {
   try {
     const { name, email, password } = req.body;
+    const invalidFields = [];
 
-    if (!name || !email || !password) {
-      return res.status(400).json({ message: "name, email and password are required." });
+    if (!name) invalidFields.push("name");
+    if (!email) invalidFields.push("email");
+    if (!password) invalidFields.push("password");
+
+    if (invalidFields.length > 0) {
+      return res.status(400).json({
+        message: "Required fields are missing or invalid.",
+        invalidFields
+      });
     }
 
     const result = await authService.register({ name, email, password });
