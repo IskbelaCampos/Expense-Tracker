@@ -1,6 +1,6 @@
 # Expense Tracker API
 
-Initial REST API structure using JavaScript and Express, with layered architecture, JWT authentication, MongoDB connection, and Swagger documentation.
+REST API using JavaScript and Express, with layered architecture, JWT authentication, MongoDB connection, Swagger documentation, and unit tests.
 
 ## Architecture
 
@@ -61,9 +61,23 @@ npm run dev
 ## Main endpoints
 
 - `GET /api/health`
-- `POST /api/auth/register`
+- `POST /users/register`
 - `POST /api/auth/login`
 - `GET /api-docs` (Swagger UI)
+
+### User registration rules (`POST /users/register`)
+
+- Required fields: `name`, `email`, `password`
+- Password minimum length: 8 characters
+- Email must be unique
+- Password is stored as hash
+- User status starts as `active` by default
+
+Expected responses:
+
+- `201`: returns created user id (`{ "id": "..." }`)
+- `400`: returns invalid fields list for validation errors
+- `409`: returns message when email is already in use
 
 ## Swagger
 
@@ -72,6 +86,20 @@ The OpenAPI specification file is located at `swagger.yaml`.
 With the server running, access:
 
 - `http://localhost:3000/api-docs`
+
+## Unit tests
+
+Run all unit tests:
+
+```bash
+npm test
+```
+
+Or:
+
+```bash
+npm run test:unit
+```
 
 ## Next steps
 
